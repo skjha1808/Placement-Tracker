@@ -1,222 +1,176 @@
-# 🚀 Placement Tracker
 
-An AI-powered **MERN Stack Placement Management Platform** designed to help students and administrators manage the campus placement process efficiently.
+# Placement Tracker
 
-Students can maintain their profiles, explore eligible companies, apply for opportunities, track application progress, monitor deadlines, and analyze their resumes using AI.
+An AI-powered campus placement management platform built using the MERN stack. It provides a centralized system for students and administrators to manage placement opportunities, track applications, evaluate eligibility, and analyze resumes using AI.
 
-Administrators can manage students, companies, applications, and placement-related data through dedicated admin modules.
+<p align="center">
+  <a href="https://placement-tracker-skjha-dev.vercel.app/"><strong>Live Demo</strong></a>
+  &nbsp; | &nbsp;
+  <a href="https://shubham-portfolio-skjha-dev.vercel.app/"><strong>My Portfolio</strong></a>
+</p>
 
 ---
 
-## ✨ Features
+## Application Preview
 
-### 🔐 Authentication & Authorization
+A look at the platform's authentication interface and role-based dashboards.
 
-- User registration and login
-- **JWT-based authentication**
-- Password hashing using **bcrypt**
-- Role-based access control
-- Protected student and admin routes
+### 1. User Authentication
 
-### 👨‍🎓 Student Management
+Secure authentication interface for students and administrators.
 
-- Student profile management
-- Academic information and CGPA
-- Branch and skills management
-- Resume information
-- Student verification
-- Personalized student dashboard
+![User Authentication](docs/screenshots/authentication.png)
 
-### 🏢 Company Management
+### 2. Student Dashboard
 
-- View available companies
-- Add, edit, and delete company information
-- Job role and package details
-- Location and job type
-- Eligible branches
-- Minimum CGPA requirements
-- Application deadlines
-- Open/Closed company status
+Provides students with an overview of placement activities and access to applications, resume analysis, profile management, and other features.
 
-### 📋 Application Tracking
+![Student Dashboard](docs/screenshots/student-dashboard.png)
 
-Students can track their placement applications through different stages:
+### 3. Admin Dashboard
 
-- **Applied**
-- **OA Scheduled**
-- **OA Cleared**
-- **Interview Scheduled**
-- **Selected**
-- **Rejected**
+Enables administrators to monitor placement activities and manage students, companies, applications, and platform operations.
 
-Additional application functionality includes:
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
-- Application notes
-- Application date tracking
-- Duplicate application prevention
-- Admin-side application management
+---
 
-### ✅ Eligibility Checking
+## Key Features
 
-The platform checks whether a student is eligible to apply for a company based on:
+### Authentication and Authorization
+- Student and administrator authentication.
+- Secure password hashing using bcrypt.
+- JWT-based authentication.
+- Role-based access control.
+- Protected routes and API endpoints.
 
-- Student verification status
-- Minimum CGPA
-- Eligible branch
-- Application deadline
-- Company status
-- Existing application status
+### Student Management
+- Student profile and academic information management.
+- CGPA, branch, skills, and resume details.
+- Student verification.
+- Personalized student dashboard.
 
-### 📊 Dashboards & Analytics
+### Company Management
+- Create, view, update, and delete company records.
+- Manage job roles, packages, locations, and job types.
+- Configure eligible branches and minimum CGPA criteria.
+- Manage application deadlines and company status.
 
-The application provides placement-related statistics and visualizations, including:
+### Application Tracking
+- Track applications through different placement stages.
+- Maintain application notes and relevant dates.
+- Prevent duplicate applications.
+- Allow administrators to manage student applications.
 
-- Total applications
-- Total companies
-- Selected candidates
-- Application status distribution
-- Branch-wise application data
-- Recent activities
-- Upcoming application deadlines
-- Student placement progress
+**Application Statuses:**
+- Applied
+- OA Cleared
+- Interview
+- Selected
+- Rejected
 
-### 🔔 Notifications
+Interview stages, such as Technical and HR, are managed separately from application statuses.
 
-Users can manage application-related notifications through:
+### Eligibility Management
+- Check student eligibility for placement opportunities.
+- Evaluate CGPA and branch requirements.
+- Consider student verification status.
+- Validate application deadlines and company status.
+- Check existing applications.
 
-- Notification list
-- Mark as read
-- Mark all as read
-- Delete notifications
+### Dashboard and Analytics
+- View placement-related statistics.
+- Monitor student, company, and application data.
+- Analyze application status distribution.
+- View branch-wise application information.
+- Track recent placement activities.
 
-### 🤖 AI Resume Analyzer
+### Notification Management
+- View notifications.
+- Mark individual notifications as read.
+- Mark all notifications as read.
+- Delete notifications.
 
-The project integrates the **Google Gemini API** to provide AI-powered resume analysis.
+### AI-Powered Resume Analyzer
+- Analyze PDF resumes using Google Gemini.
+- Generate an overall resume score.
+- Evaluate resume strengths and weaknesses.
+- Identify missing skills.
+- Provide ATS-related feedback.
+- Evaluate suitability for a target role.
+- Generate improvement suggestions and next steps.
 
-Users can upload a resume in PDF format and receive:
+**Resume Upload:** PDF files only, with a maximum file size of 5 MB for resume analysis.
 
-- **Overall resume score**
-- Score breakdown
-- Overall evaluation
-- Role-fit analysis
-- Strengths and weaknesses
-- ATS keyword analysis
-- Missing skills
-- Improvement suggestions
-- Recommended next steps
-- AI-generated summary
+---
 
-The analyzer extracts text from uploaded PDF resumes and sends the processed resume content to **Google Gemini** for structured analysis.
+## Tech Stack
 
-### 📄 Resume Processing Workflow
+| Category | Technologies |
+|---|---|
+| Frontend | React, JavaScript, HTML, CSS |
+| Build Tool | Vite |
+| Routing | React Router |
+| HTTP Client | Axios |
+| Data Visualization | Recharts |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| AI Integration | Google Gemini API, @google/genai |
+| Resume Processing | Multer, pdf-parse |
+| Development Tools | Git, npm |
 
-The backend processes uploaded resumes through the following workflow:
+---
+
+## Application Architecture
+
+The application follows a client-server architecture.
 
 ```text
-Resume PDF
-    ↓
-PDF Upload
-    ↓
-PDF Text Extraction
-    ↓
-Resume Text Processing
-    ↓
-Google Gemini API
-    ↓
-Structured Resume Analysis
-    ↓
-Resume Score & Recommendations
-```
-
-**Upload Restrictions:**
-
-- Accepted format: PDF only
-- Maximum upload size: 5 MB
-
----
-
-## 🛠️ Technology Stack
-
-### Frontend
-
-- React.js
-- React Router
-- Axios
-- Recharts
-- React Icons
-- Vite
-- JavaScript
-- CSS
-
-### Backend
-
-- Node.js
-- Express.js
-- REST APIs
-
-### Database
-
-- MongoDB
-- Mongoose
-
-### Authentication & Security
-
-- JWT
-- bcrypt
-- Role-based authorization
-- Environment variables
-
-### AI Integration
-
-- Google Gemini API
-- `@google/genai`
-- PDF text extraction using `pdf-parse`
-
-### File Upload
-
-- Multer
-- PDF validation
-- 5 MB file-size limit
-
----
-
-## 🏗️ Application Architecture
-
-```text
-                   Placement Tracker
-                          │
-               ┌──────────┴──────────┐
-               │                     │
-            Student                Admin
-               │                     │
-               └──────────┬──────────┘
-                          │
-                      React.js
-                          │
-                        Axios
-                          │
-                     REST APIs
-                          │
-                  Node.js + Express
-                   │       │       │
-                   │       │       └── JWT + bcrypt
-                   │       │
-                   │       └────────── Google Gemini
-                   │
-                MongoDB
-                 + Mongoose
+Student / Admin
+      |
+      v
+React Frontend
+      |
+      v
+Axios HTTP Client
+      |
+      v
+Express REST APIs
+      |
+      v
+Node.js Backend
+      |
+      +------------------+
+      |                  |
+      v                  v
+MongoDB             Google Gemini
+(Mongoose)          (AI Resume Analysis)
+      |
+      v
+Application Data
 ```
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Placement-Tracker/
 │
 ├── client/
 │   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
 │   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── constants/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   └── utils/
 │   └── package.json
 │
 ├── server/
@@ -226,11 +180,18 @@ Placement-Tracker/
 │   ├── models/
 │   ├── prompts/
 │   ├── routes/
-│   ├── services/
-│   ├── utils/
 │   ├── scripts/
 │   ├── seed/
-│   └── server.js
+│   ├── services/
+│   ├── utils/
+│   ├── server.js
+│   └── package.json
+│
+├── docs/
+│   └── screenshots/
+│       ├── authentication.png
+│       ├── student-dashboard.png
+│       └── admin-dashboard.png
 │
 ├── .gitignore
 └── README.md
@@ -238,43 +199,46 @@ Placement-Tracker/
 
 ---
 
-## 🔌 Backend API Modules
+## API Modules
 
-The backend is organized into modular REST API routes for:
+The backend provides REST API modules for the following functionalities:
 
-- Authentication
-- Students
-- Companies
-- Applications
-- Eligibility
-- Dashboard
-- Notifications
-- AI Resume Analysis
-
-The backend follows a **Controller–Route–Model architecture**, with middleware handling authentication, authorization, and file uploads.
+| Module | Responsibility |
+|---|---|
+| Authentication | Registration, login, and authentication |
+| Students | Student profiles and management |
+| Companies | Company and placement opportunity management |
+| Applications | Student application tracking |
+| Eligibility | Placement eligibility checks |
+| Dashboard | Placement statistics and analytics |
+| Notifications | Notification management |
+| AI | AI-powered resume analysis |
 
 ---
 
-## ⚙️ Getting Started
+## Getting Started
+
+Follow these steps to run the project locally.
 
 ### Prerequisites
 
-Install the following before running the project:
+Make sure you have the following installed:
 
 - Node.js
 - npm
-- MongoDB or MongoDB Atlas
-- Git
+- MongoDB database
+- Google Gemini API key
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/skjha1808/Placement-Tracker.git
-
 cd Placement-Tracker
 ```
 
-### 2. Setup Backend
+### 2. Backend Setup
+
+Navigate to the server directory:
 
 ```bash
 cd server
@@ -290,66 +254,73 @@ JWT_SECRET=your_jwt_secret
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-**Important:** Do not commit `.env` or expose API keys publicly.
-
-Start the backend:
+Start the backend development server:
 
 ```bash
 npm run dev
 ```
 
-The backend runs on port `5000` by default.
+### 3. Frontend Setup
 
-### 3. Setup Frontend
-
-Open another terminal:
+Open a new terminal from the project root and navigate to the client directory:
 
 ```bash
 cd client
 npm install
 ```
 
-The frontend can then be accessed through the Vite development server.
+Create a `.env` file inside the `client` directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at the local URL provided by Vite.
+
+**Note:** Make sure the backend server is running and the frontend API URL matches the backend's configured address and port.
 
 ---
 
-## 🔒 Security Considerations
+## Security
 
-- Passwords are hashed using **bcrypt**.
-- JWT is used for authentication.
-- Role-based middleware protects admin functionality.
-- Sensitive configuration is stored using environment variables.
-- Gemini API credentials are accessed through environment variables.
-- Resume uploads are restricted to PDF files.
-- Resume uploads have a **5 MB size limit**.
-- Sensitive uploaded files should not be committed to the public repository.
+The application implements several security-related mechanisms:
 
----
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Role-based authorization.
+- Protected API routes.
+- Environment variables for sensitive configuration.
+- PDF file type validation and upload size restrictions for resume analysis.
 
-## 🔮 Future Enhancements
-
-- Email notifications for important placement events
-- AI-based company recommendations
-- Advanced resume-to-job-description matching
-- Additional placement analytics and reports
-- Expanded interview preparation features
+**Important:** Never commit `.env` files, API keys, database credentials, or other sensitive information to the repository.
 
 ---
 
-## 👨‍💻 Author
+## Future Enhancements
 
-### **Shubham Kumar**
-
-**B.Tech – Information Technology**
-Jaipur Engineering College and Research Centre (JECRC)
-
-### 🌐 GitHub
-
-
-
-[github.com/skjha1808](https://github.com/skjha1808)
+- Email notifications for important placement updates.
+- AI-powered company and job recommendations.
+- Resume-to-job description matching.
+- Advanced placement analytics and reports.
+- Interview preparation resources.
 
 ---
 
-\<p align="center">   ⭐ If you find this project useful, consider giving it a star! \</p>
+## Author
 
+**Shubham Kumar**
+
+B.Tech in Information Technology, JECRC College, Jaipur
+
+- **GitHub:** [skjha1808](https://github.com/skjha1808)
+- **LinkedIn:** [Shubham Kumar](https://www.linkedin.com/in/skjha1808/)
+
+---
+
+If you find this project useful, consider giving the repository a star!
