@@ -1,4 +1,4 @@
-
+﻿
 # Placement Tracker
 
 An AI-powered campus placement management platform built using the MERN stack. It provides a centralized system for students and administrators to manage placement opportunities, track applications, evaluate eligibility, and analyze resumes using AI.
@@ -191,7 +191,9 @@ Placement-Tracker/
 │   └── screenshots/
 │       ├── authentication.png
 │       ├── student-dashboard.png
-│       └── admin-dashboard.png
+│       ├── admin-dashboard.png
+│       ├── student-home.png
+│       └── resume-upload.png
 │
 ├── .gitignore
 └── README.md
